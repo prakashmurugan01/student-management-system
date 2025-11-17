@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <style>
+    .NAME {
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+    }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-logo">XPLORE IT HUB</a>
+            <ul class="navbar-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="{% url 'hub_student_list' %}">List</a></li>
+                <li><a href="#course">Course</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- <div class="logo">
+    <img src="https://www.xploreitcorp.com/wp-content/uploads/2025/08/XIC-logo-1.webp"></div> -->
+
+
+    <h1 class="NAME">✨  XPLORE IT HUB STUDENT LIST  ✨</h1>
+    
+ 
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <div class="header-actions" style="display:flex; gap:12px; align-items:center;">
+        <a href="{% url 'add_hub_student' %}" class="button">+ Add New Student</a>
+        <a href="{% url 'student_report_pdf' %}" class="button button-report" style="background:#2563eb; color:#fff;">Download PDF Report</a>
+        <a href="{% url 'student_report_excel' %}" class="button button-report" style="background:#22c55e; color:#fff;">Download Excel Report</a>
+    </div>
+
+    <div class="table-container">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Course Details</th>
+                    <th>Fees (Total)</th>
+                    <th>Fees (Paid)</th>
+                    <th>Balance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td data-label="Photo">
+                        {% if student.photo %}
+                            <img src="{{ student.photo.url }}" alt="{{ student.student_name }}" class="student-photo">
+                        {% else %}
+                            <span class="no-photo">No Photo</span>
+                        {% endif %}
+                    </td>
+                    <td data-label="Name">{{ student.student_name }}</td>
+                    <td data-label="Contact">
+                        {{ student.email }}
+                        <br>
+                        <small>{{ student.phonenumber }}</small>
+                    </td>
+                    <td data-label="Course Details">
+                        {{ student.course }}
+                        <br>
+                        <small>Teacher: {{ student.teacher_name }}</small>
+                    </td>
+                    <td data-label="Fees (Total)">${{ student.fees|floatformat:2 }}</td>
+                    <td data-label="Fees (Paid)">${{ student.fees_paid|floatformat:2 }}</td>
+                    
+                    <td data-label="Balance">
+                        ${{ student.balance|floatformat:2 }}
+                    </td>
+                    
+                    <td data-label="Actions">
+                        <div class="action-buttons">
+                            <a href="{% url 'edit_hub_student' student.pk %}" class="button button-edit">Edit</a>
+                            <a href="{% url 'delete_hub_student' student.pk %}" class="button button-delete">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="no-data">No students available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

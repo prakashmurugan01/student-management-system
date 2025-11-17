@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List - XPLORE IT HUB</title>
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <style>
+        /* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  background-color: #0d1b2a;
+  color: #ffffff;
+  padding: 1rem 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar-logo:hover {
+  color: #00b4d8;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar-links li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+  color: #00b4d8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .navbar-links li {
+    width: 100%;
+  }
+
+  .navbar-links li a {
+    display: block;
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+}
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="https://www.xploreitcorp.com/wp-content/uploads/2025/08/XIC-logo-1.webp" class="navbar-logo">XPLORE IT HUB</a>
+            <ul class="navbar-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="{% url 'hub_student_list' %}">List</a></li>
+                <li><a href="#course">Course</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Page Title -->
+        <h1 class="NAME">✨ XPLORE IT HUB STUDENT LIST ✨</h1>
+        
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="header-actions">
+            <a href="{% url 'add_hub_student' %}" class="button">+ Add New Student</a>
+            <a href="{% url 'student_report_pdf' %}" class="button button-report" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                📄 Download PDF Report
+            </a>
+            <a href="{% url 'student_report_excel' %}" class="button button-report" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+                📊 Download Excel Report
+            </a>
+        </div>
+
+        <!-- Student Table -->
+        <div class="table-container">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Course Details</th>
+                        <th>Fees (Total)</th>
+                        <th>Fees (Paid)</th>
+                        <th>Balance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td data-label="Photo">
+                            {% if student.photo %}
+                                <img src="{{ student.photo.url }}" alt="{{ student.student_name }}" class="student-photo">
+                            {% else %}
+                                <span class="no-photo">No Photo</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Name">
+                            <strong>{{ student.student_name }}</strong>
+                        </td>
+                        <td data-label="Contact">
+                            {{ student.email }}<br>
+                            <small style="color: #7f8c8d;">📞 {{ student.phonenumber }}</small>
+                        </td>
+                        <td data-label="Course Details">
+                            <strong>{{ student.course }}</strong><br>
+                            <small style="color: #7f8c8d;">👨‍🏫 Teacher: {{ student.teacher_name }}</small>
+                        </td>
+                        <td data-label="Fees (Total)">
+                            <strong style="color: #2c3e50;">${{ student.fees|floatformat:2 }}</strong>
+                        </td>
+                        <td data-label="Fees (Paid)">
+                            <strong style="color: #27ae60;">${{ student.fees_paid|floatformat:2 }}</strong>
+                        </td>
+                        <td data-label="Balance">
+                            <strong style="color: {% if student.balance > 0 %}#e74c3c{% else %}#27ae60{% endif %};">
+                                ${{ student.balance|floatformat:2 }}
+                            </strong>
+                        </td>
+                        <td data-label="Actions">
+                            <div class="action-buttons">
+                                <a href="{% url 'edit_hub_student' student.pk %}" class="button button-edit">✏️ Edit</a>
+                                <a href="{% url 'delete_hub_student' student.pk %}" class="button button-delete" 
+                                   onclick="return confirm('Are you sure you want to delete {{ student.student_name }}?');">
+                                   🗑️ Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="no-data">
+                            📋 No students available. Click "Add New Student" to get started!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+--- Navbar Styles ---
+/* --- Navbar Styles --- */
+.navbar {
+    width: 100%;
+    background: #232946;
+    box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
+    padding: 0;
+    margin-bottom: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 60px;
+}
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 60px;
+}
+.navbar-logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+.navbar-logo:hover {
+    color: #eebf63;
+}
+.navbar-links {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+.navbar-links li {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+.navbar-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+    display: inline-block;
+}
+.navbar-links a:hover {
+    color: #eebf63;
+    border-bottom: 2px solid #eebf63;
+}
+@media (max-width: 700px) {
+    .navbar-container {
+        flex-direction: column;
+        height: auto;
+        padding: 0 8px;
+    }
+    .navbar-links {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        align-items: flex-start;
+    }
+    .navbar-logo {
+        margin-bottom: 6px;
+    }
+}
+/* --- Logo Styles --- */
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0 12px 0;
+    background: #fff;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
+    margin-bottom: 10px;
+}
+.logo img {
+    max-width: 220px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.10);
+    transition: transform 0.2s;
+}
+.logo img:hover {
+    transform: scale(1.04) rotate(-2deg);
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.18);
+}
+/* --- General & Body Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* --- Buttons and Links --- */
+.header-actions {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.button-delete {
+    background-color: #e74c3c;
+}
+
+.button-delete:hover {
+    background-color: #c0392b;
+}
+
+.button-edit {
+    background-color: #f39c12;
+}
+
+.button-edit:hover {
+    background-color: #d35400;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px; /* Space between buttons */
+}
+
+
+/* --- Table Styles --- */
+.table-container {
+    overflow-x: auto; /* Allows horizontal scrolling on very small screens */
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.student-table th {
+    background-color: #34495e;
+    color: white;
+    font-weight: bold;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.student-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+.student-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.student-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Circular images */
+    object-fit: cover; /* Prevents image distortion */
+}
+
+.no-photo {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    background-color: #ecf0f1;
+    border-radius: 50%;
+    font-size: 10px;
+    color: #7f8c8d;
+    font-weight: bold;
+}
+
+.no-data {
+    text-align: center;
+    font-style: italic;
+    color: #7f8c8d;
+    padding: 40px;
+}
+
+/* --- Messages/Alerts --- */
+.messages .alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    color: white;
+    background-color: #3498db; /* Default info color */
+}
+
+.messages .alert-success { background-color: #2ecc71; }
+.messages .alert-warning { background-color: #f1c40f; }
+.messages .alert-error { background-color: #e74c3c; }
+
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+    .student-table thead {
+        display: none; /* Hide table headers */
+    }
+
+    .student-table, .student-table tbody, .student-table tr, .student-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .student-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #ecf0f1;
+        border-radius: 5px;
+    }
+
+    .student-table td {
+        text-align: right; /* Align cell content to the right */
+        padding-left: 50%; /* Create space for the label */
+        position: relative;
+        border-bottom: 1px solid #ecf0f1;
+    }
+    
+    .student-table td:last-child {
+        border-bottom: none;
+    }
+
+    .student-table td::before {
+        content: attr(data-label); /* Use data-label as the header */
+        position: absolute;
+        left: 15px;
+        width: calc(50% - 30px);
+        text-align: left;
+        font-weight: bold;
+        color: #34495e;
+    }
+
+    .action-buttons {
+        justify-content: flex-end; /* Align buttons to the right */
+    }
+
+    .header-actions {
+        text-align: center; /* Center the 'Add Student' button */
+    }
+}
